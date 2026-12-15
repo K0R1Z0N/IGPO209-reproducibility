@@ -1,0 +1,2 @@
+# store every file byte for byte, so SHA256SUMS.txt verifies on every platform
+* -text
