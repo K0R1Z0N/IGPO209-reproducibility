@@ -1,0 +1,8 @@
+{
+ "attack_test_rows": 71493,
+ "attack_test_with_exact_duplicate_in_train": 8591,
+ "benign_test_rows": 99974,
+ "benign_test_with_exact_duplicate_in_train": 2164,
+ "distinct_vectors_total": 650260,
+ "rows_total": 685854
+}

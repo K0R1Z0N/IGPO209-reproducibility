@@ -1,0 +1,68 @@
+21:36:43 rows=685854 feats=37 families=['BruteForce', 'DDoS', 'DoS', 'Mirai', 'Recon', 'Spoofing', 'Web'] {'BruteForce': 10000, 'DDoS': 120000, 'DoS': 40000, 'Mirai': 30000, 'Recon': 42161, 'Spoofing': 20000, 'Web': 23799, 'Benign': 399894}
+21:36:54 seed 0 IF fitted 10s
+21:37:16 seed 0 AE fitted 22s
+21:38:00 seed 0 P-V RF 44s
+<venv>\Lib\site-packages\xgboost\core.py:751: UserWarning: [21:38:04] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+21:38:04 seed 0 P-V XGBoost 5s
+21:38:05 duplicates {'attack_test_rows': 71493, 'attack_test_with_exact_duplicate_in_train': 8591, 'benign_test_rows': 99974, 'benign_test_with_exact_duplicate_in_train': 2164, 'distinct_vectors_total': 650260, 'rows_total': 685854}
+21:38:47 seed 0 LOFO BruteForce RF 42s
+21:38:51 seed 0 LOFO BruteForce XGBoost 4s
+21:39:31 seed 0 LOFO DDoS RF 40s
+21:39:35 seed 0 LOFO DDoS XGBoost 4s
+21:40:13 seed 0 LOFO DoS RF 37s
+21:40:17 seed 0 LOFO DoS XGBoost 4s
+21:40:53 seed 0 LOFO Mirai RF 36s
+21:40:57 seed 0 LOFO Mirai XGBoost 4s
+21:41:35 seed 0 LOFO Recon RF 38s
+21:41:39 seed 0 LOFO Recon XGBoost 4s
+21:42:14 seed 0 LOFO Spoofing RF 35s
+21:42:18 seed 0 LOFO Spoofing XGBoost 4s
+21:42:56 seed 0 LOFO Web RF 38s
+21:43:00 seed 0 LOFO Web XGBoost 4s
+21:43:00 seed 0 done, 144 rows saved
+21:43:11 seed 1 IF fitted 10s
+21:43:30 seed 1 AE fitted 19s
+21:44:10 seed 1 P-V RF 40s
+21:44:15 seed 1 P-V XGBoost 5s
+21:44:55 seed 1 LOFO BruteForce RF 39s
+21:45:00 seed 1 LOFO BruteForce XGBoost 5s
+21:45:39 seed 1 LOFO DDoS RF 39s
+21:45:45 seed 1 LOFO DDoS XGBoost 6s
+21:47:21 seed 1 LOFO DoS RF 96s
+21:47:29 seed 1 LOFO DoS XGBoost 7s
+21:48:12 seed 1 LOFO Mirai RF 43s
+21:48:19 seed 1 LOFO Mirai XGBoost 7s
+21:49:01 seed 1 LOFO Recon RF 43s
+21:49:06 seed 1 LOFO Recon XGBoost 4s
+21:49:47 seed 1 LOFO Spoofing RF 41s
+21:49:52 seed 1 LOFO Spoofing XGBoost 6s
+21:50:57 seed 1 LOFO Web RF 65s
+21:51:12 seed 1 LOFO Web XGBoost 15s
+21:51:12 seed 1 done, 288 rows saved
+21:51:32 seed 2 IF fitted 14s
+21:51:57 seed 2 AE fitted 25s
+21:52:41 seed 2 P-V RF 44s
+21:52:45 seed 2 P-V XGBoost 4s
+21:53:30 seed 2 LOFO BruteForce RF 44s
+21:53:35 seed 2 LOFO BruteForce XGBoost 6s
+21:54:53 seed 2 LOFO DDoS RF 77s
+21:55:01 seed 2 LOFO DDoS XGBoost 8s
+21:55:47 seed 2 LOFO DoS RF 46s
+21:55:55 seed 2 LOFO DoS XGBoost 7s
+21:56:45 seed 2 LOFO Mirai RF 50s
+21:56:49 seed 2 LOFO Mirai XGBoost 4s
+21:57:37 seed 2 LOFO Recon RF 48s
+21:57:41 seed 2 LOFO Recon XGBoost 4s
+21:58:22 seed 2 LOFO Spoofing RF 41s
+21:58:26 seed 2 LOFO Spoofing XGBoost 4s
+21:59:10 seed 2 LOFO Web RF 44s
+21:59:14 seed 2 LOFO Web XGBoost 4s
+21:59:14 seed 2 done, 432 rows saved
+21:59:14 ALL DONE

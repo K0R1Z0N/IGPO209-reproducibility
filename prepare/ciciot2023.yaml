@@ -1,0 +1,46 @@
+# Experiment configuration - CICIoT2023, leave-one-family-out (LOFO)
+dataset: ciciot2023
+raw_dir: data/raw/CICIoT2023          # folder holding the merged CSV files
+processed_file: data/processed/ciciot2023_sample.parquet
+label_column: label
+
+# Sampling to fit 16 GB RAM. Caps are per RAW label (34 labels).
+sampling:
+  max_per_attack_label: 40000
+  max_benign: 400000                  # benign is needed for normality models
+  seed: 0
+
+# Features to drop before anything else. 'IAT' is suspected in the
+# literature of encoding capture-specific timing; keep it dropped by default
+# and run an ablation (drop_features: []) to report its effect.
+drop_features: [IAT]
+
+feature_selection:
+  method: mutual_info                 # mutual_info | none
+  k: 25
+
+split:                                # applied to KNOWN classes + benign
+  val_size: 0.15
+  test_size: 0.25
+
+cascade:
+  stage1_max_depth: 6
+  target_far: 0.02                    # false-alarm budget used to set thresholds
+  # stage-1 fast path: confident benign AND isolation-forest score below the
+  # benign quantile -> stop. Fix for the "zero-day leaks through stage 1" flaw.
+  fastpath_if_quantile: 0.95
+  tau_attack_grid: [0.90, 0.95, 0.98, 0.99]
+  tau_benign_grid: [0.90, 0.95, 0.98, 0.99]
+  autoencoder:
+    hidden: [32, 16]
+    latent: 8
+    epochs: 30
+    batch_size: 1024
+    lr: 0.001
+  iforest:
+    n_estimators: 200
+    max_samples: 4096
+
+baselines: [rf, xgb, ae_only, if_only, deep_svdd]
+seeds: [0, 1, 2, 3, 4]
+results_dir: results
