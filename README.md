@@ -1,26 +1,32 @@
-IGPO209 - reproducibility package
-"Zero-day promises and performance evidence: does the evaluation protocol change the verdict?"
+# IGPO209 - reproducibility package
+
+*Zero-day promises and performance evidence: does the evaluation protocol change the verdict?*
 B. E. Hadoui and M. Moughit, CIMPO 2026.
 
-Contents
-  run_protocols.py   P-V, P-Z (PREUVE-ZD) and P-L protocols; protocol fixed before the first run
-                     (see its docstring): 4 detectors, seeds 0-2, splits 60/15/25, alpha 2%, 1%, 0.1%.
-  analyze.py         tables, figures, Wilcoxon and Kendall tests from results/raw_results.csv.
-  results/           raw results of the three runs (one row per seed x model x protocol x family x alpha),
-                     the IAT/TTL sensitivity run (raw_results_allfeat.csv), summary.json and run logs.
-  prepare/           script that builds the stratified CICIoT2023 sample from the public CSV files
-                     (prepare_ciciot2023.py, its configuration and the family mapping).
-  requirements-lock.txt  package versions used.
+## Contents
+- `run_protocols.py`: P-V, P-Z (PREUVE-ZD) and P-L protocols, fixed before the first run (see its docstring):
+  four detectors, seeds 0-2, splits 60/15/25, target false-alarm rates 2%, 1% and 0.1%.
+- `run_shortcut.py`: sensitivity check with IAT and Time_To_Live reinstated (amendment A1).
+- `analyze.py`: tables, figures, Wilcoxon and Kendall tests.
+- `prepare/`: builds the stratified sample from the CICIoT2023 CSV files (`prepare_ciciot2023.py`)
+  and counts the original class proportions (`native_counts.py`); `src/cascade/families.py` maps labels to families.
+- `results/`: the files that produced the article: raw results of the three runs (one row per
+  seed x model x protocol x family x alpha), the sensitivity run, `summary.json` and run logs.
+- `reproduce.sh`: the whole pipeline. `requirements-lock.txt`: package versions used.
 
-Data
-  CICIoT2023 is not redistributed. Download it from the Canadian Institute for Cybersecurity
-  (https://www.unb.ca/cic/datasets/iotdataset-2023.html) and cite Neto et al. (2023), Sensors, 23(13), 5941.
+## Data
+CICIoT2023 is not redistributed. Download the CSV files from the Canadian Institute for Cybersecurity
+(https://www.unb.ca/cic/datasets/iotdataset-2023.html) into `data/raw/CICIoT2023/` and cite
+Neto et al. (2023), *Sensors*, 23(13), 5941.
 
-Steps
-  1. python prepare/prepare_ciciot2023.py --config prepare/ciciot2023.yaml
-     (paths in the configuration are relative to the folder holding data/raw/CICIoT2023;
-      the script imports cascade.families from ../src - place prepare/cascade under src/ or on PYTHONPATH)
-  2. python run_protocols.py data/processed/ciciot2023_sample.parquet results_new
-  3. python analyze.py results_new/raw_results.csv results_new
+## Reproduce
+```
+pip install -r requirements-lock.txt
+PY=python bash reproduce.sh      # writes data/processed/ and results_new/
+```
+A rerun from the raw files on 2026-12-15 with these package versions reproduced `results/` exactly:
+the same sample (1,407,679 rows), all 432 rows of `raw_results.csv`, all 75 rows of
+`raw_results_allfeat.csv`, `native_counts.json`, `duplicates.json` and all 327 numeric values of
+`summary.json`. The sampling uses a polars row hash, so other polars versions may draw a different sample.
 
-SHA-256 checksums of all files are listed in SHA256SUMS.txt.
+SHA-256 checksums of all files are listed in `SHA256SUMS.txt`.
