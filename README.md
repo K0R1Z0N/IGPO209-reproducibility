@@ -1,7 +1,7 @@
 # IGPO209 - reproducibility package
 
 *Zero-day promises and performance evidence: does the evaluation protocol change the verdict?*
-B. E. Hadoui and M. Moughit, CIMPO 2026.
+B. E. Hadoui, M. Moughit and R. Hadia, CIMPO 2026.
 
 ## Contents
 - `run_protocols.py`: P-V, P-Z (PREUVE-ZD) and P-L protocols, fixed before the first run (see its docstring):
